@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f1c">
+<meta name="robots" content="noindex, nofollow">
+<title>Um presente para você 🎁</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- filtros de aquarela reutilizados pelos desenhos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="aquarela" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="borrado"><feGaussianBlur stdDeviation="6"/></filter>
+    <radialGradient id="brilhoFogo" cx="50%" cy="80%" r="60%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff7b2e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<canvas id="neve" aria-hidden="true"></canvas>
+<div id="progresso" aria-hidden="true"><span></span></div>
+
+<button id="btnSom" class="btn-som" aria-label="Música">♫</button>
+<div id="painelSom" class="painel-som" hidden>
+  <p class="manuscrito">a nossa música 🎶</p>
+  <div class="spotify-slot" data-musica="principal"></div>
+  <button class="fechar-painel" aria-label="Fechar">×</button>
+</div>
+
+<main id="app">
+  <!-- ABERTURA -->
+  <section id="abertura" class="tela ativa">
+    <div class="luzinhas topo"></div>
+    <div class="abertura-centro">
+      <p class="manuscrito suave">24 de dezembro</p>
+      <p class="hora" id="horaAbertura">--:--</p>
+    </div>
+    <button id="notificacao" class="notificacao" aria-label="Abrir o presente">
+      <span class="notif-icone">💬</span>
+      <span class="notif-corpo">
+        <span class="notif-topo"><b id="notifDe"></b><small>agora</small></span>
+        <span id="notifTexto"></span>
+      </span>
+    </button>
+    <p class="dica-toque" id="dicaAbertura">toque na notificação</p>
+  </section>
+
+  <!-- CASA -->
+  <section id="casa" class="tela">
+    <div class="sala" id="sala"></div>
+    <div class="balao" id="balaoMileide" hidden></div>
+    <p class="dica-casa manuscrito" id="dicaCasa"></p>
+    <div class="apagar" id="apagarLuzes"></div>
+  </section>
+
+  <!-- ÁLBUM -->
+  <section id="album" class="tela">
+    <div class="livro" id="livro">
+      <div class="paginas" id="paginas"></div>
+    </div>
+    <nav class="nav-album">
+      <button id="btnAnt" aria-label="Página anterior">‹</button>
+      <span id="contadorPag">1 de 27</span>
+      <button id="btnProx" aria-label="Próxima página">›</button>
+    </nav>
+  </section>
+
+  <!-- CADERNINHO -->
+  <section id="caderninho" class="tela">
+    <div class="cad-capa" id="cadCapa" role="button" tabindex="0" aria-label="Abrir o caderninho">
+      <span class="cad-titulo">o nosso<br>caderninho</span>
+      <span class="elastico"></span>
+      <span class="manuscrito cad-dica">toque para abrir</span>
+    </div>
+    <div class="cad-folha" id="cadFolha" hidden>
+      <div id="cadTexto" class="cad-texto"></div>
+      <p class="assinatura" id="cadAssinatura"></p>
+      <button class="btn-final" id="btnFinal" hidden></button>
+    </div>
+    <div class="final" id="final" hidden><p id="finalTexto"></p></div>
+  </section>
+</main>
+
+<!-- CARTÃO DOS PRESENTES -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-caixa" id="modalCaixa"></div>
+</div>
+
+<!-- FOTO EM TELA CHEIA -->
+<div class="lightbox" id="lightbox" hidden>
+  <figure class="polaroid grande">
+    <img id="lbImg" alt="">
+    <figcaption><span id="lbLegenda"></span><small id="lbData"></small></figcaption>
+  </figure>
+  <button class="lb-fechar" aria-label="Fechar">×</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js" defer></script>
+<script src="dados.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
